@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El animal rabioso de la memoria olfativa — Una crónica olfativa de Saltillo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,900&family=JetBrains+Mono:wght@300;400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f1ead8;
+    --paper-deep:#e8dfc6;
+    --ink:#16140f;
+    --ink-soft:#3a342a;
+    --blood:#a8201a;
+    --blood-deep:#7a1612;
+    --vel:#5fa672;          /* verde Vel rosita químico */
+    --downy:#c9a3c2;        /* lila pálido perlas Downy */
+    --neon:#ddff3f;         /* acento eléctrico */
+    --night:#0a0a0d;
+    --night-soft:#14141a;
+    --amber:#d97e2a;
+    --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Bricolage Grotesque', system-ui, sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:18px;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:var(--grain);
+    opacity:.5;
+    pointer-events:none;
+    z-index:9999;
+    mix-blend-mode:multiply;
+  }
+
+  /* ========== READING PROGRESS ========== */
+  .progress{
+    position:fixed; top:0; left:0;
+    height:3px; width:0%;
+    background:var(--blood);
+    z-index:10000;
+    transition:width .1s linear;
+  }
+
+  /* ========== STICKY NAV ========== */
+  .chrono{
+    position:fixed; top:18px; right:18px;
+    z-index:9998;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.15em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    background:var(--paper);
+    border:1px solid var(--ink);
+    padding:8px 12px;
+    mix-blend-mode:multiply;
+  }
+  .chrono span{color:var(--blood); font-weight:700}
+
+  /* ========== HERO ========== */
+  .hero{
+    min-height:100vh;
+    padding:7vh 6vw 5vh;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    border-bottom:1px solid var(--ink);
+  }
+  .masthead{
+    display:flex; justify-content:space-between;
+    align-items:flex-start;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .masthead .l{display:flex; gap:24px; flex-wrap:wrap}
+  .masthead .dot{
+    display:inline-block; width:8px; height:8px;
+    background:var(--blood); border-radius:50%;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1)}
+    50%{opacity:.4; transform:scale(.7)}
+  }
+
+  .balazo{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.3em;
+    color:var(--blood);
+    text-transform:uppercase;
+    margin-bottom:24px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .balazo::before{
+    content:""; display:block;
+    width:60px; height:1px; background:var(--blood);
+  }
+
+  h1.cabeza{
+    font-family:var(--serif);
+    font-weight:900;
+    font-style:italic;
+    font-size:clamp(48px, 11vw, 180px);
+    line-height:.88;
+    letter-spacing:-.04em;
+    color:var(--ink);
+    max-width:14ch;
+  }
+  h1.cabeza .rabioso{
+    color:var(--blood);
+    font-style:italic;
+    position:relative;
+    display:inline-block;
+  }
+  h1.cabeza .rabioso::after{
+    content:""; position:absolute;
+    left:0; right:0; bottom:.1em; height:.18em;
+    background:var(--neon);
+    z-index:-1;
+    transform:skewX(-8deg);
+  }
+
+  .sumario{
+    font-family:var(--serif);
+    font-size:clamp(20px, 2.4vw, 32px);
+    font-weight:300;
+    font-style:italic;
+    line-height:1.35;
+    max-width:38ch;
+    margin-top:40px;
+    color:var(--ink-soft);
+  }
+
+  .hero-foot{
+    display:flex; justify-content:space-between;
+    align-items:flex-end; flex-wrap:wrap; gap:24px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    margin-top:60px;
+  }
+  .byline{font-size:14px}
+  .byline strong{color:var(--blood)}
+  .scroll-cue{
+    display:flex; align-items:center; gap:10px;
+    color:var(--ink-soft);
+  }
+  .scroll-cue .arrow{
+    display:inline-block;
+    animation:bob 1.6s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(6px)}
+  }
+
+  /* nariz decorativa hero */
+  .nariz{
+    position:absolute;
+    right:6vw; top:18vh;
+    width:clamp(180px, 22vw, 380px);
+    height:auto;
+    opacity:.85;
+    pointer-events:none;
+    mix-blend-mode:multiply;
+  }
+
+  /* ========== CHAPTER COMMON ========== */
+  section.cap{
+    padding:14vh 6vw;
+    border-bottom:1px solid var(--ink);
+    position:relative;
+  }
+  .cap-marker{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--blood);
+    margin-bottom:24px;
+    display:flex; align-items:baseline; gap:14px;
+  }
+  .cap-marker .num{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:900;
+    font-size:48px;
+    line-height:1;
+    color:var(--ink);
+  }
+  .cap h2{
+    font-family:var(--serif);
+    font-weight:900;
+    font-style:italic;
+    font-size:clamp(36px, 6vw, 84px);
+    line-height:.95;
+    letter-spacing:-.03em;
+    max-width:16ch;
+    margin-bottom:48px;
+  }
+  .cap p{
+    font-size:clamp(17px, 1.3vw, 21px);
+    line-height:1.65;
+    max-width:62ch;
+    margin-bottom:1.2em;
+    color:var(--ink);
+  }
+  .cap p.lead::first-letter{
+    font-family:var(--serif);
+    font-weight:900;
+    font-style:italic;
+    float:left;
+    font-size:5.5em;
+    line-height:.85;
+    margin:.05em .1em 0 -.05em;
+    color:var(--blood);
+  }
+  .cap p em{font-style:italic; color:var(--ink-soft)}
+  .cap p strong{font-weight:700}
+
+  .pullquote{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:300;
+    font-size:clamp(28px, 4.5vw, 64px);
+    line-height:1.1;
+    letter-spacing:-.02em;
+    margin:80px auto;
+    max-width:22ch;
+    text-align:center;
+    position:relative;
+    padding:40px 0;
+  }
+  .pullquote::before, .pullquote::after{
+    content:""; display:block;
+    width:80px; height:1px; background:var(--ink);
+    margin:24px auto;
+  }
+  .pullquote .accent{color:var(--blood); font-weight:900}
+
+  /* ========== CAP 1 — SUPERMERCADO ========== */
+  .cap-1{background:var(--paper)}
+  .super-grid{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    gap:0;
+    max-width:900px;
+    margin:60px 0;
+    border:1px solid var(--ink);
+  }
+  .super-grid div{
+    aspect-ratio:1;
+    border:.5px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    text-align:center;
+    padding:6px;
+    background:var(--paper);
+    transition:all .3s;
+    line-height:1.2;
+  }
+  .super-grid div.hit{
+    background:var(--vel);
+    color:var(--paper);
+    transform:scale(1.05);
+    z-index:2;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+
+  /* ========== CAP 2 — CATÁLOGO LIBRETA ========== */
+  .cap-2{
+    background:var(--paper-deep);
+    background-image:
+      linear-gradient(transparent 0px, transparent 31px, rgba(168,32,26,.12) 32px),
+      linear-gradient(90deg, transparent 0px, transparent calc(100% - 80px), rgba(168,32,26,.15) calc(100% - 80px), rgba(168,32,26,.15) calc(100% - 79px), transparent calc(100% - 79px));
+    background-size:100% 32px, 100% 100%;
+  }
+  .libreta{
+    max-width:760px;
+    background:rgba(241,234,216,.6);
+    padding:60px 80px 60px 100px;
+    margin:60px 0;
+    box-shadow:
+      0 20px 60px rgba(0,0,0,.15),
+      inset 0 0 0 1px rgba(22,20,15,.1);
+    transform:rotate(-.5deg);
+    position:relative;
+    font-family:var(--serif);
+  }
+  .libreta::before{
+    content:"BITÁCORA / OLORES";
+    position:absolute;
+    top:20px; right:30px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.3em;
+    color:var(--blood);
+  }
+  .libreta h3{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:900;
+    font-size:32px;
+    margin-bottom:32px;
+    color:var(--ink);
+  }
+  .libreta ul{list-style:none}
+  .libreta li{
+    padding:10px 0;
+    border-bottom:1px dashed rgba(22,20,15,.2);
+    display:flex; justify-content:space-between;
+    font-size:18px;
+    align-items:baseline;
+    gap:20px;
+  }
+  .libreta li .item{font-style:italic}
+  .libreta li .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--blood);
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    white-space:nowrap;
+  }
+  .libreta li.warning{
+    background:rgba(168,32,26,.08);
+    margin-top:24px;
+    padding:16px;
+    border:1px solid var(--blood);
+    border-style:dashed;
+  }
+  .libreta li.warning .item{
+    color:var(--blood);
+    font-weight:900;
+    font-style:normal;
+  }
+
+  /* ========== CAP 3 — MAPA OLFATIVO ========== */
+  .cap-3{
+    background:var(--night);
+    color:var(--paper);
+  }
+  .cap-3 h2, .cap-3 .cap-marker .num{color:var(--paper)}
+  .cap-3 .cap-marker{color:var(--neon)}
+  .cap-3 p{color:#d8d1bf}
+  .cap-3 p strong{color:var(--neon)}
+  .cap-3 p em{color:#a8a190}
+
+  .mapa-wrap{
+    margin:80px 0;
+    position:relative;
+    aspect-ratio:16/10;
+    max-width:1000px;
+    background:#0f0f14;
+    border:1px solid #2a2a32;
+    overflow:hidden;
+  }
+  .mapa-wrap svg{width:100%; height:100%}
+  .mapa-legend{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+    gap:16px;
+    margin-top:32px;
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+  }
+  .mapa-legend div{
+    display:flex; align-items:center; gap:10px;
+    color:#d8d1bf;
+  }
+  .mapa-legend .swatch{
+    width:14px; height:14px; border-radius:50%;
+    flex-shrink:0;
+  }
+
+  /* ========== CAP 4 — GORILLAZ NIGHT ========== */
+  .cap-4{
+    background:linear-gradient(180deg, #0a0a0d 0%, #1a0e0a 100%);
+    color:var(--paper);
+  }
+  .cap-4 h2, .cap-4 .cap-marker .num{color:var(--paper)}
+  .cap-4 .cap-marker{color:var(--amber)}
+  .cap-4 p{color:#d8d1bf}
+  .cap-4 .pullquote{color:var(--amber)}
+  .cap-4 .pullquote::before, .cap-4 .pullquote::after{background:var(--amber)}
+
+  .escena{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    margin:80px 0;
+    align-items:center;
+  }
+  .escena-info{
+    font-family:var(--mono);
+    font-size:13px;
+    line-height:2;
+    color:var(--paper);
+  }
+  .escena-info .row{
+    display:flex; justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid rgba(241,234,216,.15);
+  }
+  .escena-info .row .k{color:rgba(241,234,216,.5); text-transform:uppercase; letter-spacing:.15em; font-size:10px}
+  .escena-info .row .v{color:var(--amber)}
+
+  .carro-svg{
+    width:100%; height:auto;
+    filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));
+  }
+
+  /* ========== CAP 5 — NORTE SUR ========== */
+  .cap-5{background:var(--paper)}
+  .ns-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    margin:80px 0;
+    border:1px solid var(--ink);
+  }
+  .ns-panel{
+    padding:60px 48px;
+    position:relative;
+  }
+  .ns-panel.norte{
+    background:linear-gradient(180deg, #e8f0e4 0%, var(--paper) 100%);
+    border-right:1px solid var(--ink);
+  }
+  .ns-panel.sur{
+    background:linear-gradient(180deg, #f4e2d0 0%, var(--paper) 100%);
+  }
+  .ns-panel .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.3em;
+    color:var(--blood);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .ns-panel h3{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:900;
+    font-size:64px;
+    line-height:.9;
+    margin-bottom:32px;
+  }
+  .ns-panel ul{list-style:none}
+  .ns-panel li{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:22px;
+    padding:8px 0;
+    color:var(--ink-soft);
+  }
+  .ns-panel li::before{
+    content:"·  ";
+    color:var(--blood);
+    font-weight:900;
+    font-style:normal;
+  }
+
+  /* ========== CAP 6 — FRONTERA ========== */
+  .cap-6{
+    background:var(--blood-deep);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+  }
+  .cap-6::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 50%, rgba(0,0,0,.4), transparent 60%);
+    pointer-events:none;
+  }
+  .cap-6 h2, .cap-6 .cap-marker .num{color:var(--paper)}
+  .cap-6 .cap-marker{color:var(--neon)}
+  .cap-6 p{color:#f1ead8}
+  .cap-6 .pullquote{color:var(--paper)}
+  .cap-6 .pullquote .accent{color:var(--neon)}
+  .cap-6 .pullquote::before, .cap-6 .pullquote::after{background:var(--paper); opacity:.5}
+
+  .dato{
+    margin:80px 0;
+    padding:48px;
+    border:1px solid rgba(241,234,216,.3);
+    position:relative;
+    background:rgba(0,0,0,.2);
+  }
+  .dato .dato-num{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:900;
+    font-size:clamp(80px, 12vw, 180px);
+    line-height:.85;
+    color:var(--neon);
+    letter-spacing:-.04em;
+    margin-bottom:16px;
+  }
+  .dato .dato-label{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:#d8d1bf;
+    max-width:50ch;
+  }
+  .dato .dato-source{
+    font-family:var(--mono);
+    font-size:10px;
+    color:rgba(241,234,216,.5);
+    margin-top:24px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+  }
+
+  /* ========== CAP 7 — FINAL ========== */
+  .cap-7{
+    background:var(--paper);
+    text-align:center;
+  }
+  .cap-7 .pullquote{
+    margin:120px auto;
+    font-size:clamp(32px, 5vw, 72px);
+  }
+  .closing-list{
+    list-style:none;
+    max-width:600px;
+    margin:80px auto;
+    text-align:left;
+    column-count:1;
+  }
+  .closing-list li{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:24px;
+    padding:14px 0;
+    border-bottom:1px dotted rgba(22,20,15,.2);
+    color:var(--ink-soft);
+  }
+  .closing-list li:hover{
+    color:var(--blood);
+    transform:translateX(8px);
+    transition:.3s;
+  }
+
+  /* ========== FOOTER ========== */
+  footer{
+    padding:80px 6vw 40px;
+    background:var(--night);
+    color:var(--paper);
+    text-align:center;
+  }
+  footer .logo{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:900;
+    font-size:48px;
+    color:var(--blood);
+    margin-bottom:24px;
+  }
+  footer .meta{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:#a8a190;
+    line-height:2;
+  }
+  footer .share{
+    margin-top:40px;
+    display:flex; justify-content:center; gap:24px;
+    flex-wrap:wrap;
+  }
+  footer .share a{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--paper);
+    text-decoration:none;
+    border:1px solid var(--paper);
+    padding:12px 24px;
+    transition:.3s;
+    cursor:pointer;
+  }
+  footer .share a:hover{
+    background:var(--blood);
+    border-color:var(--blood);
+  }
+
+  /* ========== REVEAL ANIMATIONS ========== */
+  .reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity .9s ease-out, transform .9s ease-out;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal.delay-1{transition-delay:.15s}
+  .reveal.delay-2{transition-delay:.3s}
+  .reveal.delay-3{transition-delay:.45s}
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:760px){
+    body{font-size:16px}
+    .hero{padding:5vh 5vw}
+    .nariz{display:none}
+    .escena{grid-template-columns:1fr; gap:32px}
+    .ns-grid{grid-template-columns:1fr}
+    .ns-panel.norte{border-right:none; border-bottom:1px solid var(--ink)}
+    .libreta{padding:40px 32px 40px 50px}
+    .super-grid{grid-template-columns:repeat(5,1fr)}
+    .cap p.lead::first-letter{font-size:4em}
+    .chrono{top:auto; bottom:18px; right:18px}
+  }
+
+  /* selection */
+  ::selection{background:var(--neon); color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="chrono"><span id="capnum">01</span> / 07 — UNA FRONTERA INVISIBLE</div>
+
+<!-- =================== HERO =================== -->
+<header class="hero">
+  <div class="masthead">
+    <div class="l">
+      <span><span class="dot"></span> EN VIVO · CRÓNICA</span>
+      <span>VANGUARDIA MX</span>
+      <span>SALTILLO, COAH.</span>
+    </div>
+    <div>15 · MAY · 2026</div>
+  </div>
+
+  <svg class="nariz" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="noseRough">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2"/>
+        <feDisplacementMap in="SourceGraphic" scale="2"/>
+      </filter>
+    </defs>
+    <path d="M100 30 C80 30 70 70 65 110 C60 150 55 190 70 220 C85 250 115 250 130 220 C145 190 140 150 135 110 C130 70 120 30 100 30 Z"
+          fill="none" stroke="#16140f" stroke-width="1.5" filter="url(#noseRough)"/>
+    <ellipse cx="85" cy="210" rx="10" ry="14" fill="#16140f"/>
+    <ellipse cx="115" cy="210" rx="10" ry="14" fill="#16140f"/>
+    <path d="M95 105 Q100 140 95 175" fill="none" stroke="#16140f" stroke-width="1" opacity=".6"/>
+    <path d="M105 105 Q100 140 105 175" fill="none" stroke="#16140f" stroke-width="1" opacity=".6"/>
+  </svg>
+
+  <div>
+    <div class="balazo">UNA FRONTERA INVISIBLE</div>
+    <h1 class="cabeza">El animal <span class="rabioso">rabioso</span> de la memoria olfativa</h1>
+    <p class="sumario">Cuando se pasa horas encerrado en un vehículo, el olfato deja de ser un sentido y se vuelve un instrumento de lectura.</p>
+  </div>
+
+  <div class="hero-foot">
+    <div class="byline">POR <strong>CARLOS MIRÓN</strong> · LECTURA: 14 MIN</div>
+    <div class="scroll-cue">DESLIZA PARA ENTRAR <span class="arrow">↓</span></div>
+  </div>
+</header>
+
+<!-- =================== CAP 1 — SUPERMERCADO =================== -->
+<section class="cap cap-1" data-chapter="02" data-title="EL PASILLO DE LOS DETERGENTES">
+  <div class="cap-marker reveal"><span class="num">01</span> EL PASILLO DE LOS DETERGENTES</div>
+  <h2 class="reveal">Cierto día, haciendo la despensa, me detuvo su recuerdo.</h2>
+
+  <p class="lead reveal">Alguien había tirado suavizante de telas, justo el que ella usaba para su ropa; ese extra que combinaba perfecto con su perfume y con el olor de su cabello, una triada que, como a ella, la dejé atrás justo al pasar por el área de panadería, de las especias, de los pescados y mariscos, pero la idea del olfato habitó un tiempo más en mi cabeza.</p>
+
+  <div class="super-grid reveal" id="super-grid"></div>
+
+  <p class="reveal">Una consulta rápida en el teléfono me afirmó que <em>la memoria olfativa es la capacidad del cerebro para almacenar, reconocer y evocar recuerdos intensos</em>. Apuntaban a que los olores transportan al pasado con una precisión que ni las fotografías ni las canciones lo tienen.</p>
+
+  <div class="pullquote reveal">
+    Las imágenes exigen mirar.<br>
+    Los sonidos exigen escuchar.<br>
+    El olfato <span class="accent">entra solo.</span>
+  </div>
+
+  <p class="reveal">Como humanos hacemos del olfato una puerta para perros en la que cualquier animal puede entrar que, si nos descuidamos nos destroza la casa de la memoria. Uno cree que va por despensa, pero termina con la sala destrozada.</p>
+</section>
+
+<!-- =================== CAP 2 — LIBRETA =================== -->
+<section class="cap cap-2" data-chapter="03" data-title="LA LIBRETA SECRETA">
+  <div class="cap-marker reveal"><span class="num">02</span> LA LIBRETA SECRETA</div>
+  <h2 class="reveal">Un catálogo de olores. Sin nombres. Sin rutas. Sin historias completas.</h2>
+
+  <p class="reveal">Luego de las compras, recordé un cuadernillo que usaba cuando era conductor de aplicación. No era una bitácora de viaje, ni un diario, sino algo más vergonzoso y secreto: un catálogo de olores. En él anotaba los más emblemáticos de cada usuario, sin nombres, sin rutas, sin historias completas, sino aquellos olores que viajaban un poco más en el asiento trasero, en la tela, en el aire, en la atmósfera de mis fosas nasales.</p>
+
+  <div class="libreta reveal">
+    <h3>Catálogo / fragmentos</h3>
+    <ul>
+      <li><span class="item">Alberca</span> <span class="tag">cloro / domingo</span></li>
+      <li><span class="item">Chicle</span> <span class="tag">menta / ansiedad</span></li>
+      <li><span class="item">Llanta</span> <span class="tag">caucho / taller</span></li>
+      <li><span class="item">Crema para zapatos</span> <span class="tag">ofiicina / lunes</span></li>
+      <li><span class="item">Carnicería</span> <span class="tag">hierro / mañana</span></li>
+      <li><span class="item">Aceite de freidora</span> <span class="tag">turno / 2am</span></li>
+      <li><span class="item">Old Spice + Paris Hilton</span> <span class="tag">obra / fin de semana</span></li>
+      <li><span class="item">Algodón de azúcar (bolsillo)</span> <span class="tag">defensa / fragancia</span></li>
+      <li><span class="item">Mariguana + corbata</span> <span class="tag">expectativa rota</span></li>
+      <li class="warning"><span class="item">⚠ Vel rosita + perlas Downy</span> <span class="tag">no comprar</span></li>
+    </ul>
+  </div>
+
+  <p class="reveal">Durante un par de años trasladé de un lugar a otro a todo tipo de personas. Extranjeros, oficinistas, pobres, ricos, drogados, alcoholizados, trabajadores, trabajadoras, de día, de noche, y todos, todos tenían su olor particular. Digo <em>particular</em> no como quien dice raro, sino como quien dice lo propio, lo singular, irrepetible.</p>
+
+  <p class="reveal">Se podían unir los olores de cada usuario. No en un solo olor, sino en un mapa con un conjunto de pistas que, si uno se vuelve lo suficientemente obsesivo, lo termina leyendo como quien lee el Google Maps.</p>
+</section>
+
+<!-- =================== CAP 3 — MAPA OLFATIVO =================== -->
+<section class="cap cap-3" data-chapter="04" data-title="EL MAPA INVISIBLE DE SALTILLO">
+  <div class="cap-marker reveal"><span class="num">03</span> EL MAPA INVISIBLE</div>
+  <h2 class="reveal">La ciudad se puede ver por sus horarios. También puede olerse por sus oficios.</h2>
+
+  <p class="reveal">Aprendí las horas secretas de medio Saltillo. Las entradas, las salidas, los puntos donde la ciudad respira de otro modo. Las rutas componían una geografía menos visible que la de los mapas.</p>
+
+  <div class="mapa-wrap reveal">
+    <svg viewBox="0 0 1000 625" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#5fa672" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#5fa672" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d97e2a" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#d97e2a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g3" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a8201a" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#a8201a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g4" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#c9a3c2" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#c9a3c2" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g5" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ddff3f" stop-opacity=".4"/>
+          <stop offset="100%" stop-color="#ddff3f" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- grid -->
+      <g stroke="#2a2a32" stroke-width=".5" opacity=".6">
+        <line x1="0" y1="156" x2="1000" y2="156"/>
+        <line x1="0" y1="312" x2="1000" y2="312"/>
+        <line x1="0" y1="468" x2="1000" y2="468"/>
+        <line x1="250" y1="0" x2="250" y2="625"/>
+        <line x1="500" y1="0" x2="500" y2="625"/>
+        <line x1="750" y1="0" x2="750" y2="625"/>
+      </g>
+
+      <!-- divider norte/sur -->
+      <line x1="0" y1="312" x2="1000" y2="312" stroke="#ddff3f" stroke-width="1" stroke-dasharray="6 6" opacity=".5"/>
+      <text x="20" y="305" fill="#ddff3f" font-family="JetBrains Mono" font-size="11" letter-spacing="2">NORTE — FRESCO · TRANQUILO · LIMPIO</text>
+      <text x="20" y="335" fill="#ddff3f" font-family="JetBrains Mono" font-size="11" letter-spacing="2">SUR — CALOR · URGENCIA · CANSANCIO</text>
+
+      <!-- olfact spots -->
+      <g class="spot" data-name="Periférico · 2am">
+        <circle cx="180" cy="430" r="80" fill="url(#g2)"/>
+        <circle cx="180" cy="430" r="4" fill="#d97e2a"/>
+        <text x="195" y="434" fill="#d97e2a" font-family="JetBrains Mono" font-size="10">FREIDORA · 2AM</text>
+      </g>
+      <g class="spot">
+        <circle cx="400" cy="490" r="100" fill="url(#g3)"/>
+        <circle cx="400" cy="490" r="4" fill="#a8201a"/>
+        <text x="415" y="494" fill="#a8201a" font-family="JetBrains Mono" font-size="10">SALTILLO 2000 · CANTINAS</text>
+      </g>
+      <g class="spot">
+        <circle cx="620" cy="510" r="90" fill="url(#g3)"/>
+        <circle cx="620" cy="510" r="4" fill="#a8201a"/>
+        <text x="635" y="514" fill="#a8201a" font-family="JetBrains Mono" font-size="10">MIRASIERRA · BOTANERO</text>
+      </g>
+      <g class="spot">
+        <circle cx="780" cy="450" r="70" fill="url(#g4)"/>
+        <circle cx="780" cy="450" r="4" fill="#c9a3c2"/>
+        <text x="795" y="454" fill="#c9a3c2" font-family="JetBrains Mono" font-size="10">PERFUME LARGO</text>
+      </g>
+      <g class="spot">
+        <circle cx="250" cy="180" r="90" fill="url(#g1)"/>
+        <circle cx="250" cy="180" r="4" fill="#5fa672"/>
+        <text x="265" y="184" fill="#5fa672" font-family="JetBrains Mono" font-size="10">BUGANVILIAS · GÜERO</text>
+      </g>
+      <g class="spot">
+        <circle cx="500" cy="120" r="80" fill="url(#g1)"/>
+        <circle cx="500" cy="120" r="4" fill="#5fa672"/>
+        <text x="515" y="124" fill="#5fa672" font-family="JetBrains Mono" font-size="10">RAMOS · OLD SPICE</text>
+      </g>
+      <g class="spot">
+        <circle cx="720" cy="200" r="100" fill="url(#g5)"/>
+        <circle cx="720" cy="200" r="4" fill="#ddff3f"/>
+        <text x="735" y="204" fill="#ddff3f" font-family="JetBrains Mono" font-size="10">HYATT · EXTRANJEROS</text>
+      </g>
+      <g class="spot">
+        <circle cx="850" cy="540" r="70" fill="url(#g2)"/>
+        <circle cx="850" cy="540" r="4" fill="#d97e2a"/>
+        <text x="780" y="585" fill="#d97e2a" font-family="JetBrains Mono" font-size="10">TOPO CHICO · PASTOR</text>
+      </g>
+
+      <!-- compass -->
+      <g transform="translate(940 60)" opacity=".5">
+        <line x1="0" y1="-25" x2="0" y2="25" stroke="#f1ead8" stroke-width="1"/>
+        <line x1="-25" y1="0" x2="25" y2="0" stroke="#f1ead8" stroke-width="1"/>
+        <text x="-3" y="-30" fill="#f1ead8" font-family="JetBrains Mono" font-size="10">N</text>
+        <text x="-3" y="42" fill="#f1ead8" font-family="JetBrains Mono" font-size="10">S</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="mapa-legend reveal">
+    <div><span class="swatch" style="background:#5fa672"></span> Norte / oficinistas</div>
+    <div><span class="swatch" style="background:#d97e2a"></span> Oficio / turno</div>
+    <div><span class="swatch" style="background:#a8201a"></span> Cantina / madrugada</div>
+    <div><span class="swatch" style="background:#c9a3c2"></span> Perfume / disfraz</div>
+    <div><span class="swatch" style="background:#ddff3f"></span> Extranjero / desconocido</div>
+  </div>
+
+  <p class="reveal">A las ocho de la noche, en ciertas zonas, comenzaban los viajes largos hacia cantinas y botaneros: dos lugares de extrema diferencia, pero con una similaridad de esencias.</p>
+
+  <div class="pullquote reveal" style="color:var(--paper)">
+    El pasajero nunca entra a un espacio vacío.<br>
+    Entra al <span class="accent" style="color:var(--neon)">fantasma</span> de un usuario desconocido.
+  </div>
+
+  <p class="reveal">Las personas no se quejan <em>del carro</em>, se quejan del olor como si fuera culpa de alguien. Como si el olor fuera intencional, como si fuera un mensaje, incluso una falta de respeto.</p>
+</section>
+
+<!-- =================== CAP 4 — GORILLAZ NIGHT =================== -->
+<section class="cap cap-4" data-chapter="05" data-title="EL OFICIO COMO SEGUNDA PIEL">
+  <div class="cap-marker reveal"><span class="num">04</span> EL OFICIO COMO SEGUNDA PIEL</div>
+  <h2 class="reveal">Hay olores que no nacen de la persona, pero terminan pareciéndole propios.</h2>
+
+  <div class="escena reveal">
+    <div class="escena-info">
+      <div class="row"><span class="k">Hora</span><span class="v">02:14 AM</span></div>
+      <div class="row"><span class="k">Ubicación</span><span class="v">Per. Luis Echeverría</span></div>
+      <div class="row"><span class="k">Pasajeros</span><span class="v">03 · jóvenes</span></div>
+      <div class="row"><span class="k">Carga olfativa</span><span class="v">Aceite quemado</span></div>
+      <div class="row"><span class="k">Origen probable</span><span class="v">Freidora · 8h+</span></div>
+      <div class="row"><span class="k">Acción</span><span class="v">Bajar a orear</span></div>
+      <div class="row"><span class="k">Calificación</span><span class="v">★ ★ ★ ★ ★</span></div>
+    </div>
+
+    <svg class="carro-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="carBody" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2a1f1a"/>
+          <stop offset="100%" stop-color="#0a0a0d"/>
+        </linearGradient>
+        <radialGradient id="halo">
+          <stop offset="0%" stop-color="#d97e2a" stop-opacity=".6"/>
+          <stop offset="100%" stop-color="#d97e2a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- halos -->
+      <circle cx="80" cy="80" r="60" fill="url(#halo)"/>
+      <circle cx="200" cy="60" r="80" fill="url(#halo)"/>
+      <circle cx="320" cy="80" r="60" fill="url(#halo)"/>
+      <!-- car -->
+      <path d="M40 140 L80 100 L120 90 L280 90 L320 100 L360 140 L360 160 L40 160 Z" fill="url(#carBody)" stroke="#d97e2a" stroke-width="1.5"/>
+      <path d="M90 105 L135 100 L265 100 L310 105 L310 130 L90 130 Z" fill="#1a0e0a" stroke="#d97e2a" stroke-width="1" opacity=".8"/>
+      <!-- windows split -->
+      <line x1="155" y1="100" x2="155" y2="130" stroke="#d97e2a" stroke-width="1"/>
+      <line x1="245" y1="100" x2="245" y2="130" stroke="#d97e2a" stroke-width="1"/>
+      <!-- wheels -->
+      <circle cx="100" cy="160" r="18" fill="#0a0a0d" stroke="#d97e2a" stroke-width="2"/>
+      <circle cx="300" cy="160" r="18" fill="#0a0a0d" stroke="#d97e2a" stroke-width="2"/>
+      <!-- smell waves -->
+      <g stroke="#d97e2a" stroke-width="1" fill="none" opacity=".6">
+        <path d="M155 100 Q160 70 170 50 Q175 35 165 25"/>
+        <path d="M200 100 Q205 65 215 45 Q220 30 210 20"/>
+        <path d="M245 100 Q250 70 260 50 Q265 35 255 25"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="reveal">No olían mal, olían a aceite quemado. El aroma de la freidora venía con ellos como un segundo uniforme. Se pegó en los asientos, en mi nariz y llegó hasta mi estómago. ¿Cuánto tiempo habían estado parados frente a la freidora que sentí estar en su cocina?</p>
+
+  <div class="pullquote reveal">
+    No era su olor.<br>
+    <span class="accent">Era su turno.</span>
+  </div>
+
+  <p class="reveal">El oficio se adhiere al cuerpo como una segunda piel, aunque no quieras. Desde entonces me imaginé la ciudad como una biblioteca invisible y al conductor como un bibliotecario que no juzga los libros por su portada, sino por su olor.</p>
+</section>
+
+<!-- =================== CAP 5 — NORTE SUR =================== -->
+<section class="cap cap-5" data-chapter="06" data-title="DOS CIUDADES, DOS OLORES">
+  <div class="cap-marker reveal"><span class="num">05</span> DOS CIUDADES, DOS OLORES</div>
+  <h2 class="reveal">Uno cree que huele una calle. En realidad está oliendo una organización social.</h2>
+
+  <p class="reveal">En el norte los olores deambulaban entre palabras como <em>fresco</em>, <em>tranquilo</em> y <em>limpio</em>. En el sur entre <em>calor</em>, <em>urgencia</em> y <em>cansancio</em>. En su mayoría estos olores se aumentaban alrededor del mediodía y las tres de la tarde.</p>
+
+  <div class="ns-grid reveal">
+    <div class="ns-panel norte">
+      <div class="label">○ Norte</div>
+      <h3>Fresco<br>Tranquilo<br>Limpio</h3>
+      <ul>
+        <li>Suavizante con perlas</li>
+        <li>Aire acondicionado central</li>
+        <li>Café recién molido</li>
+        <li>Perfume importado</li>
+        <li>Mascotas con champú</li>
+        <li>Eucalipto en aromaterapia</li>
+      </ul>
+    </div>
+    <div class="ns-panel sur">
+      <div class="label">● Sur</div>
+      <h3>Calor<br>Urgencia<br>Cansancio</h3>
+      <ul>
+        <li>Pastor marinado</li>
+        <li>Polvo de obra</li>
+        <li>Old Spice + Paris Hilton</li>
+        <li>Sudor de jornada doble</li>
+        <li>Diésel de combi</li>
+        <li>Pan dulce de carrito</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="reveal">No estoy hablando de un olor "objetivo" como el gas o la basura. Hablo de climas. De atmósferas. <em>Fresco</em> y <em>limpio</em> no solo describen aire, describen clase. <em>Cansancio</em> no describe sólo el cuerpo; también describe jornada, salario, transporte, polvo.</p>
+
+  <div class="pullquote reveal">
+    Cuando decimos que alguien huele mal,<br>
+    <span class="accent">¿qué estamos oliendo?</span><br>
+    ¿El cuerpo? ¿El trabajo? ¿El mundo<br>que esa persona trae encima?
+  </div>
+</section>
+
+<!-- =================== CAP 6 — FRONTERA / DATOS =================== -->
+<section class="cap cap-6" data-chapter="07" data-title="EL SISTEMA DE OLER 'BIEN'">
+  <div class="cap-marker reveal"><span class="num">06</span> EL SISTEMA DE OLER "BIEN"</div>
+  <h2 class="reveal">No solo olemos. Aprendemos a oler.</h2>
+
+  <p class="reveal">Aprendemos qué huele bien y qué huele mal. Aprendemos qué olor es "limpio" y qué olor es "extraño" o "sospechoso". Aprendemos qué olor pertenece y qué olor estorba. Aprendemos a rechazar antes de preguntar. Y si lo pensamos con calma, eso se parece demasiado a cómo funciona el prejuicio.</p>
+
+  <div class="dato reveal">
+    <div class="dato-num">$24<span style="font-size:.5em">B</span></div>
+    <div class="dato-label">Valor anual de la industria del olor en Estados Unidos. Dicen que el dinero habla; de ser así, nos dice que los olores son muy importantes.</div>
+    <div class="dato-source">Fuente · Anthony Synnott · Antropología del olor</div>
+  </div>
+
+  <div class="dato reveal">
+    <div class="dato-num">1<span style="font-size:.3em">por persona</span></div>
+    <div class="dato-label">Cada uno de nosotros posee una <strong>huella olfativa única</strong>, como una huella digital. <em>No hay persona sin olor.</em></div>
+    <div class="dato-source">Fuente · Gaceta UNAM</div>
+  </div>
+
+  <p class="reveal">Hace poco trabajé con alguien que convivía con los migrantes. Me dijo que muchas personas en tránsito cargaban un olor característico, hecho de camino, encierro, miedo, sudor, ropa repetida, comida improvisada.</p>
+
+  <p class="reveal">Luego leí un artículo del Instituto de Investigaciones Jurídicas de la UNAM que señalaba a los agentes migratorios que explicaban que pueden identificar a una persona migrante en situación irregular incluso antes de hablar con ella: reconocen a los migrantes <em>por su comportamiento nervioso, por el color de su piel, por su vestimenta, pero sobre todo por su olor.</em></p>
+
+  <div class="pullquote reveal">
+    Hasta por el olor de tu cuerpo<br>
+    puedes ser detenido<br>
+    <span class="accent">por una autoridad.</span>
+  </div>
+
+  <p class="reveal">Yo también caí en eso. Lo confieso sin orgullo. Más de una vez discriminé mentalmente a un usuario por su olor. Lo pensé como instinto de supervivencia, como precaución, como defensa ante lo desconocido. Pero también era costumbre. Era entrenamiento. Era miedo. Era ese atajo moral de <em>si huele así, entonces es así.</em></p>
+</section>
+
+<!-- =================== CAP 7 — FINAL =================== -->
+<section class="cap cap-7" data-chapter="07" data-title="MEMORIA NO ESCRITA">
+  <div class="cap-marker reveal" style="justify-content:center"><span class="num">07</span> MEMORIA NO ESCRITA</div>
+  <h2 class="reveal" style="margin-left:auto;margin-right:auto;text-align:center">Un día encontré la libreta.</h2>
+
+  <p class="reveal" style="margin-left:auto;margin-right:auto">No contenía grandes revelaciones. Sólo palabras: alberca, chicle, llanta, crema para zapatos, carnicería. Y en una hoja final, como una advertencia doméstica y trágica, había escrito:</p>
+
+  <ul class="closing-list reveal" style="text-align:center">
+    <li>· alberca</li>
+    <li>· chicle</li>
+    <li>· llanta</li>
+    <li>· crema para zapatos</li>
+    <li>· carnicería</li>
+    <li style="color:var(--blood); font-weight:900; font-style:normal">⚠ Vel rosita combinado con perlas aromáticas de Downy — <em>no comprar</em></li>
+  </ul>
+
+  <p class="reveal" style="margin-left:auto;margin-right:auto"><em>"No comprar"</em> no era solo una nota en mi libreta, era una decisión contra el regreso. Era decirle a la memoria que no abra esa puerta.</p>
+
+  <div class="pullquote reveal">
+    No hay persona sin olor.<br>
+    Y por lo mismo,<br>
+    <span class="accent">no hay ciudad sin su mapa invisible.</span>
+  </div>
+
+  <p class="reveal" style="margin-left:auto;margin-right:auto">Saltillo, visto desde el asiento de un conductor, no era sólo una suma de calles, colonias, horarios y tarifas. Era una constelación de olores. Aceite viejo en un uniforme. Alcohol y cigarro en el cabello planchado. Perfume de botella larga antes de entrar a trabajar. Pastor marinado bajo un Hugo Boss. Polvo de obra cubierto después por Old Spice. Suavizante tirado en el pasillo de un supermercado.</p>
+
+  <p class="reveal" style="margin-left:auto;margin-right:auto;margin-top:48px;font-style:italic;font-size:24px;max-width:38ch">Quizá todo olor sea una biografía involuntaria. Llega con trabajo, con cansancio, con clase, con comida, con miedo, con deseo, con memoria.</p>
+
+  <p class="reveal" style="margin-left:auto;margin-right:auto;margin-top:24px;font-style:italic;font-size:24px;max-width:38ch">Nadie entra solo a un automóvil.</p>
+
+  <div class="pullquote reveal" style="margin-top:120px">
+    Entonces el pasado abrirá<br>
+    su puerta diminuta y entrará,<br>
+    sin pedir permiso,<br>
+    <span class="accent">el animal rabioso<br>de la memoria.</span>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="logo">— fin —</div>
+  <div class="meta">
+    UNA CRÓNICA DE CARLOS MIRÓN<br>
+    VANGUARDIA MX · SALTILLO, COAHUILA<br>
+    EDICIÓN DIGITAL · MAYO 2026
+  </div>
+  <div class="share">
+    <a onclick="window.scrollTo({top:0,behavior:'smooth'})">VOLVER AL INICIO ↑</a>
+    <a onclick="navigator.share?.({title:'El animal rabioso de la memoria olfativa',url:location.href}) || navigator.clipboard.writeText(location.href).then(()=>alert('Enlace copiado'))">COMPARTIR</a>
+  </div>
+</footer>
+
+<script>
+// ============ READING PROGRESS ============
+const progress = document.getElementById('progress');
+const capnum = document.getElementById('capnum');
+const chrono = document.querySelector('.chrono');
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = pct + '%';
+});
+
+// ============ CHAPTER TRACKER ============
+const chapters = document.querySelectorAll('section.cap, header.hero');
+const chapterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const num = e.target.dataset.chapter || '01';
+      const title = e.target.dataset.title || 'UNA FRONTERA INVISIBLE';
+      chrono.innerHTML = `<span>${num}</span> / 07 — ${title}`;
+    }
+  });
+}, { threshold: 0.4 });
+chapters.forEach(c => chapterObserver.observe(c));
+
+// ============ REVEAL ON SCROLL ============
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ============ SUPERMARKET GRID (interactive) ============
+const aisles = [
+  'PAN','ESPECIAS','PESCADOS','LÁCTEOS','CARNES','FRUTAS','VINOS',
+  'CARNICERÍA','DULCES','BEBÉ','LIMPIEZA','MASCOTAS','HIGIENE','CAFÉ',
+  'CEREAL','ENLATADOS','BOTANAS','PASTAS','SALSAS','ACEITES','HARINA',
+  'DETERGENTES','SUAVIZANTES','JABÓN','CLORO','PAÑAL','PAPEL','VELAS'
+];
+const grid = document.getElementById('super-grid');
+const hitIndex = 22; // suavizantes
+aisles.forEach((a, i) => {
+  const d = document.createElement('div');
+  d.textContent = a;
+  if (i === hitIndex) d.classList.add('hit');
+  d.addEventListener('mouseenter', () => {
+    d.style.transform = 'scale(1.05)';
+    d.style.background = i === hitIndex ? '#5fa672' : '#e8dfc6';
+  });
+  d.addEventListener('mouseleave', () => {
+    d.style.transform = '';
+    d.style.background = '';
+  });
+  grid.appendChild(d);
+});
+
+// ============ TILT NOSE ON SCROLL ============
+const nariz = document.querySelector('.nariz');
+if (nariz) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < 800) {
+      nariz.style.transform = `translateY(${y * 0.3}px) rotate(${y * 0.02}deg)`;
+      nariz.style.opacity = Math.max(0, 0.85 - y / 800);
+    }
+  });
+}
+
+// ============ MAP SPOT TWINKLE ============
+document.querySelectorAll('.mapa-wrap .spot circle:last-of-type').forEach((c, i) => {
+  c.style.animation = `pulse ${2 + i * 0.3}s ease-in-out ${i * 0.2}s infinite`;
+});
+</script>
+
+</body>
+</html>
